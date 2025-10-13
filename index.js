@@ -13,25 +13,17 @@ const canvasRoute = require("./routes/canvasRoutes");
 const app = express();
 connectToDatabase();
 
-const allowedOrigins = [
-  "https://react-virtual-whiteboard-02.vercel.app",
-  "http://localhost:3000", // for local testing
-];
-
-
+// Allow all origins
 app.use(
   cors({
-    origin: function (origin, callback) {
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.indexOf(origin) === -1) {
-        const msg = `CORS error: This origin (${origin}) is not allowed.`;
-        return callback(new Error(msg), false);
-      }
-      return callback(null, true);
-    },
+    origin: "*", // allow all
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );
+
+// Handle preflight OPTIONS requests for all routes
+app.options("*", cors());
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
@@ -39,12 +31,12 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use("/users", userRoute);
 app.use("/canvas", canvasRoute);
 
-
 const server = http.createServer(app);
 
+// Socket.IO server
 const io = new Server(server, {
   cors: {
-    origin: allowedOrigins,
+    origin: "*", // allow all
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   },
