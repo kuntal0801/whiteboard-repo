@@ -14,7 +14,7 @@ const app = express();
 connectToDatabase();
 
 const allowedOrigins = [
-  "https://react-virtual-whiteboard.vercel.app",
+  "https://react-virtual-whiteboard-02.vercel.app",
   "http://localhost:3000", // for local testing
 ];
 
